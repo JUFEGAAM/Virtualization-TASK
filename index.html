@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles de Windows Server - Presentación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            overflow: hidden;
+            height: 100vh;
+            color: white;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slides-wrapper {
+            width: 90%;
+            max-width: 1200px;
+            height: 85%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        .slide.next {
+            transform: translateX(100%);
+        }
+
+        /* Slide específicos con temas oscuros */
+        .slide-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .slide-2 {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+        }
+
+        .slide-3 {
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+            color: white;
+        }
+
+        .slide-4 {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            color: white;
+        }
+
+        .slide-5 {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            color: white;
+        }
+
+        .slide-6 {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+        }
+
+        .slide-7 {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+        }
+
+        .slide-8 {
+            background: linear-gradient(135deg, #0f0f23 0%, #2c3e50 100%);
+            color: white;
+        }
+
+        .slide-9 {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            color: white;
+        }
+
+        .slide-10 {
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+            color: white;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            font-size: 2.4em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .slide-content {
+            max-width: 90%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .intro-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .intro-card h4 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .intro-card p {
+            line-height: 1.6;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .role-display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 70%;
+        }
+
+        .role-icon {
+            font-size: 8em;
+            margin-right: 50px;
+            opacity: 0.8;
+        }
+
+        .role-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .role-info h3 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .role-detail {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-left: 5px solid rgba(255,255,255,0.3);
+        }
+
+        .role-detail h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .role-detail p {
+            line-height: 1.5;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Esquema gráfico mejorado */
+        .diagram-container {
+            width: 100%;
+            height: 75%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        .central-server {
+            width: 220px;
+            height: 100px;
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            animation: pulse 3s infinite;
+            margin: 15px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 20px 45px rgba(52, 152, 219, 0.4); }
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 700px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .role-box {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.85em;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 85px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .role-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4);
+            border-color: #3498db;
+        }
+
+        .role-box .icon {
+            font-size: 1.6em;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .role-box .main-text {
+            font-size: 0.9em;
+            margin-bottom: 3px;
+        }
+
+        .role-box small {
+            font-size: 0.75em;
+            opacity: 0.8;
+        }
+
+        /* Líneas de conexión */
+        .connection-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-line {
+            position: absolute;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            height: 3px;
+            border-radius: 2px;
+            opacity: 0.7;
+            animation: flow 2s infinite;
+        }
+
+        @keyframes flow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; box-shadow: 0 0 10px #3498db; }
+        }
+
+        .vertical-line {
+            width: 3px;
+            background: linear-gradient(180deg, #3498db, #2980b9);
+            height: 30px;
+            margin: 5px auto;
+            border-radius: 2px;
+            animation: flow 2s infinite;
+        }
+
+        .clients-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .clients-row {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 500px;
+            margin-top: 10px;
+        }
+
+        .client {
+            width: 70px;
+            height: 55px;
+            background: linear-gradient(135deg, #5d6d7e, #34495e);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            font-size: 0.8em;
+            border: 2px solid rgba(149, 165, 166, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .client:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(149, 165, 166, 0.4);
+            border-color: #95a5a6;
+        }
+
+        .client .icon {
+            font-size: 1.1em;
+            margin-bottom: 3px;
+        }
+
+        /* Resumen corregido */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 700px;
+            margin: 15px 0;
+        }
+
+        .summary-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-height: 140px;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .summary-card .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .summary-card h4 {
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        .summary-card p {
+            font-size: 0.9em;
+            line-height: 1.3;
+        }
+
+        .conclusion-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .conclusion-box h4 {
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        .conclusion-box p {
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .bibliography-list {
+            text-align: left;
+            max-height: 70%;
+            overflow-y: auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 90%;
+        }
+
+        .bibliography-list li {
+            margin: 15px 0;
+            line-height: 1.6;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Controles de navegación */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin: 0 15px;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            transition: width 0.6s ease;
+            z-index: 1000;
+        }
+
+        /* Fullscreen button */
+        .fullscreen-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+            
+            .intro-content {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .role-display {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .role-icon {
+                margin: 0 0 20px 0;
+                font-size: 5em;
+            }
+            
+            .roles-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                max-width: 400px;
+            }
+            
+            .role-box {
+                padding: 12px;
+                min-height: 70px;
+            }
+            
+            .role-box .icon {
+                font-size: 1.3em;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                max-width: 400px;
+            }
+            
+            .clients-row {
+                flex-wrap: wrap;
+                gap: 8px;
+                max-width: 300px;
+            }
+            
+            .central-server {
+                width: 180px;
+                height: 80px;
+                font-size: 0.9em;
+            }
+            
+            .client {
+                width: 60px;
+                height: 45px;
+                font-size: 0.7em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶</button>
+    
+    <div class="presentation-container">
+        <div class="slides-wrapper">
+            <!-- Slide 1: Portada -->
+            <div class="slide slide-1 active">
+                <div class="slide-content">
+                    <h1>🖥️ Roles de Windows Server</h1>
+                    <div style="font-size: 1.5em; margin: 30px 0; opacity: 0.9;">
+                        Actividad 1.5 - Administración de Sistemas y Redes
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); margin-top: 50px;">
+                        <p style="font-size: 1.3em; line-height: 1.6; margin-bottom: 15px;">
+                            <strong>Presentado por:</strong>
+                        </p>
+                        <p style="font-size: 1.1em; line-height: 1.4;">
+                            Juan Felix Garcia Amills<br>
+                            Santiago Alejandro Alvear Viruez
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Introducción -->
+            <div class="slide slide-2">
+                <div class="slide-content">
+                    <h2>🌟 Introducción a Windows Server</h2>
+                    <div class="intro-content">
+                        <div class="intro-card">
+                            <h4>📋 Definición</h4>
+                            <p>Sistema operativo empresarial diseñado para proporcionar servicios de red centralizados y gestión de recursos corporativos.</p>
+                        </div>
+                        <div class="intro-card">
+                            <h4>⚙️ Función</h4>
+                            <p>Centralizar servicios de autenticación, almacenamiento, virtualización y aplicaciones para múltiples usuarios y dispositivos.</p>
+                        </div>
+                        <div class="intro-card">
+                            <h4>🚀 Características</h4>
+                            <p>Alta escalabilidad, seguridad avanzada, disponibilidad continua y gestión centralizada de toda la infraestructura IT.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: DHCP -->
+            <div class="slide slide-3">
+                <div class="slide-content">
+                    <div class="role-display">
+                        <div class="role-icon">🌐</div>
+                        <div class="role-info">
+                            <h3>Servidor DHCP</h3>
+                            <div class="role-detail">
+                                <h4>🎯 Función</h4>
+                                <p>Asigna automáticamente direcciones IP, máscaras de subred, puertas de enlace y servidores DNS a dispositivos de red.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>💡 Ejemplo Práctico</h4>
+                                <p>Al conectar tu laptop a la red corporativa, recibe automáticamente IP 192.168.1.105, máscara 255.255.255.0 y gateway 192.168.1.1.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>⭐ Relevancia</h4>
+                                <p>Elimina configuración manual, previene conflictos de IP y simplifica la gestión de redes grandes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: DNS -->
+            <div class="slide slide-4">
+                <div class="slide-content">
+                    <div class="role-display">
+                        <div class="role-icon">🔍</div>
+                        <div class="role-info">
+                            <h3>Servidor DNS</h3>
+                            <div class="role-detail">
+                                <h4>🎯 Función</h4>
+                                <p>Traduce nombres de dominio legibles como www.empresa.com a direcciones IP numéricas como 192.168.1.10.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>💡 Ejemplo Práctico</h4>
+                                <p>Escribes "intranet.empresa.com" y DNS lo resuelve automáticamente a la IP del servidor interno correspondiente.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>⭐ Relevancia</h4>
+                                <p>Esencial para navegación web e interna, permite usar nombres memorables en lugar de direcciones IP complejas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: IIS (Servidor Web) -->
+            <div class="slide slide-5">
+                <div class="slide-content">
+                    <div class="role-display">
+                        <div class="role-icon">🌍</div>
+                        <div class="role-info">
+                            <h3>Servidor Web (IIS)</h3>
+                            <div class="role-detail">
+                                <h4>🎯 Función</h4>
+                                <p>Aloja y sirve sitios web, aplicaciones web y servicios web a través de HTTP/HTTPS.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>💡 Ejemplo Práctico</h4>
+                                <p>Hosting del portal interno de la empresa donde los empleados acceden a recursos, aplicaciones corporativas y documentos.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>⭐ Relevancia</h4>
+                                <p>Permite crear presencia web, portales corporativos y aplicaciones accesibles desde navegadores web.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Servicios de Impresión y Documentación -->
+            <div class="slide slide-6">
+                <div class="slide-content">
+                    <div class="role-display">
+                        <div class="role-icon">🖨️</div>
+                        <div class="role-info">
+                            <h3>Servicios de Impresión y Documentación</h3>
+                            <div class="role-detail">
+                                <h4>🎯 Función</h4>
+                                <p>Gestiona impresoras de red, colas de impresión y permite compartir impresoras entre múltiples usuarios, además de centralizar el almacenamiento y gestión de documentos corporativos.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>💡 Ejemplo Práctico</h4>
+                                <p>Los empleados pueden imprimir desde cualquier computadora de la oficina a cualquier impresora configurada en el servidor, y acceder a documentos compartidos desde una ubicación central.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>⭐ Relevancia</h4>
+                                <p>Centraliza la gestión de impresoras, reduce costos, mejora el control de recursos de impresión y facilita el acceso colaborativo a documentos empresariales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Active Directory -->
+            <div class="slide slide-7">
+                <div class="slide-content">
+                    <div class="role-display">
+                        <div class="role-icon">👥</div>
+                        <div class="role-info">
+                            <h3>Active Directory (AD DS)</h3>
+                            <div class="role-detail">
+                                <h4>🎯 Función</h4>
+                                <p>Servicio de directorio que gestiona usuarios, grupos, computadoras y recursos, proporcionando autenticación y autorización centralizadas.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>💡 Ejemplo Práctico</h4>
+                                <p>Juan inicia sesión con "juan.perez" y automáticamente accede a carpetas de su departamento, pero no a las de contabilidad.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>⭐ Relevancia</h4>
+                                <p>Centraliza gestión de identidades, implementa políticas de seguridad y simplifica administración de permisos organizacionales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Hyper-V -->
+            <div class="slide slide-8">
+                <div class="slide-content">
+                    <div class="role-display">
+                        <div class="role-icon">💻</div>
+                        <div class="role-info">
+                            <h3>Hyper-V</h3>
+                            <div class="role-detail">
+                                <h4>🎯 Función</h4>
+                                <p>Plataforma de virtualización que permite crear y gestionar múltiples máquinas virtuales en un servidor físico.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>💡 Ejemplo Práctico</h4>
+                                <p>Un servidor ejecuta simultáneamente: servidor web, base de datos, correo electrónico y dos estaciones de desarrollo.</p>
+                            </div>
+                            <div class="role-detail">
+                                <h4>⭐ Relevancia</h4>
+                                <p>Maximiza uso del hardware, reduce costos de infraestructura, facilita backup/recuperación y aísla aplicaciones.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Esquema Gráfico -->
+            <div class="slide slide-9">
+                <div class="slide-content">
+                    <h2>🏗️ Esquema Gráfico</h2>
+                    <div class="diagram-container">
+                        <div class="central-server">
+                            <div style="font-size: 1.5em;">🖥️</div>
+                            <div>WINDOWS SERVER</div>
+                            <div style="font-size: 0.9em; opacity: 0.9;">Servidor Central</div>
+                        </div>
+                        
+                        <div class="vertical-line"></div>
+                        
+                        <div class="roles-grid">
+                            <div class="role-box">
+                                <span class="icon">🌐</span>
+                                <div class="main-text">DHCP</div>
+                                <small>Asignación IP</small>
+                            </div>
+                            <div class="role-box">
+                                <span class="icon">🔍</span>
+                                <div class="main-text">DNS</div>
+                                <small>Resolución</small>
+                            </div>
+                            <div class="role-box">
+                                <span class="icon">🌍</span>
+                                <div class="main-text">IIS</div>
+                                <small>Servidor Web</small>
+                            </div>
+                            <div class="role-box">
+                                <span class="icon">👥</span>
+                                <div class="main-text">AD DS</div>
+                                <small>Directorio</small>
+                            </div>
+                            <div class="role-box">
+                                <span class="icon">🖨️</span>
+                                <div class="main-text">Print</div>
+                                <small>Impresión</small>
+                            </div>
+                            <div class="role-box">
+                                <span class="icon">💻</span>
+                                <div class="main-text">Hyper-V</div>
+                                <small>Virtualización</small>
+                            </div>
+                        </div>
+
+                        <div class="clients-section">
+                            <div class="vertical-line"></div>
+                            <div style="margin: 10px 0; font-size: 1.1em; color: #3498db; font-weight: bold;">Clientes Conectados</div>
+                            <div class="clients-row">
+                                <div class="client">
+                                    <span class="icon">💻</span>
+                                    <div>PC 1</div>
+                                </div>
+                                <div class="client">
+                                    <span class="icon">💻</span>
+                                    <div>PC 2</div>
+                                </div>
+                                <div class="client">
+                                    <span class="icon">📱</span>
+                                    <div>Móvil</div>
+                                </div>
+                                <div class="client">
+                                    <span class="icon">💻</span>
+                                    <div>PC 3</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Resumen -->
+            <div class="slide slide-10">
+                <div class="slide-content">
+                    <h2>📋 Resumen y Puntos Clave</h2>
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <span class="icon">🎯</span>
+                            <h4>Centralización</h4>
+                            <p>Windows Server unifica todos los servicios de red en una infraestructura gestionable y escalable.</p>
+                        </div>
+                        <div class="summary-card">
+                            <span class="icon">🛡️</span>
+                            <h4>Seguridad</h4>
+                            <p>Active Directory proporciona autenticación robusta y control granular de acceso a recursos.</p>
+                        </div>
+                        <div class="summary-card">
+                            <span class="icon">⚡</span>
+                            <h4>Eficiencia</h4>
+                            <p>Hyper-V maximiza el aprovechamiento de hardware mediante virtualización avanzada.</p>
+                        </div>
+                        <div class="summary-card">
+                            <span class="icon">🌐</span>
+                            <h4>Conectividad</h4>
+                            <p>DHCP y DNS garantizan conectividad automática y resolución de nombres confiable.</p>
+                        </div>
+                    </div>
+                    <div class="conclusion-box">
+                        <h4>💡 Conclusión Principal</h4>
+                        <p>
+                            Windows Server actúa como el núcleo de la infraestructura IT empresarial, integrando servicios esenciales para crear un ecosistema tecnológico robusto, seguro y escalable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Bibliografía -->
+            <div class="slide slide-10">
+                <div class="slide-content">
+                    <h2>📚 Bibliografía</h2>
+                    <div class="bibliography-list">
+                        <ul style="list-style: none; padding: 0;">
+                            <li><strong>Microsoft Docs.</strong> (2024). Windows Server documentation. Microsoft Corporation. https://docs.microsoft.com/en-us/windows-server/</li>
+                            <li><strong>Microsoft Learn.</strong> (2024). Windows Server roles and features. https://learn.microsoft.com/en-us/windows-server/</li>
+                            <li><strong>Stanek, W. R.</strong> (2022). Windows Server 2022 Administration Fundamentals. Microsoft Press.</li>
+                            <li><strong>Zacker, C.</strong> (2021). Installation, Storage, and Compute with Windows Server 2022. Microsoft Press.</li>
+                            <li><strong>Microsoft TechNet.</strong> (2024). Active Directory Domain Services Overview. https://technet.microsoft.com/</li>
+                            <li><strong>Hyper-V Documentation.</strong> (2024). Virtualization with Hyper-V. https://docs.microsoft.com/virtualization/hyper-v/</li>
+                        </ul>
+                        <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                            <strong>📅 Fecha:</strong> Septiembre 2025 | 
+                            <strong>🎓 Curso:</strong> Administración de Sistemas | 
+                            <strong>📝 Actividad:</strong> 1.5 - Roles de Windows Server
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">‹</button>
+        <span class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">11</span>
+        </span>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">›</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next');
+                
+                if (index === currentSlideIndex) {
+                    slide.classList.add('active');
+                } else if (index < currentSlideIndex) {
+                    slide.classList.add('prev');
+                } else {
+                    slide.classList.add('next');
+                }
+            });
+
+            document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
+            document.getElementById('prevBtn').disabled = currentSlideIndex === 0;
+            document.getElementById('nextBtn').disabled = currentSlideIndex === totalSlides - 1;
+            
+            // Update progress bar
+            const progress = ((currentSlideIndex + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlideIndex = index;
+                updateSlide();
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            switch(e.key) {
+                case 'ArrowRight':
+                case ' ':
+                case 'PageDown':
+                    e.preventDefault();
+                    changeSlide(1);
+                    break;
+                case 'ArrowLeft':
+                case 'PageUp':
+                    e.preventDefault();
+                    changeSlide(-1);
+                    break;
+                case 'Home':
+                    e.preventDefault();
+                    goToSlide(0);
+                    break;
+                case 'End':
+                    e.preventDefault();
+                    goToSlide(totalSlides - 1);
+                    break;
+                case 'F11':
+                    e.preventDefault();
+                    toggleFullscreen();
+                    break;
+            }
+        });
+
+        // Touch support for mobile
+        let touchStartX = null;
+        let touchStartY = null;
+
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            if (!touchStartX || !touchStartY) return;
+
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            
+            const deltaX = touchStartX - touchEndX;
+            const deltaY = touchStartY - touchEndY;
+            
+            // Only process horizontal swipes
+            if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+                if (deltaX > 0) {
+                    changeSlide(1); // Swipe left - next slide
+                } else {
+                    changeSlide(-1); // Swipe right - previous slide
+                }
+            }
+            
+            touchStartX = null;
+            touchStartY = null;
+        });
+
+        // Initialize
+        updateSlide();
+    </script>
+</body>
+</html>
